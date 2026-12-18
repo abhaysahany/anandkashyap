@@ -1,0 +1,3286 @@
+/* ==========================================================================
+   Anand Kashyap & Associates — Premium Corporate Law Firm Design System
+   Palette:
+     Primary: Deep Midnight Navy (#101827)
+     Secondary: Charcoal (#202938)
+     Accent: Champagne Gold (#C5A16C)
+     Background: Warm White (#FAFAF8)
+     Secondary Background: Soft Ivory (#F3F1EC)
+     Text: Dark Charcoal (#252A33)
+     Muted Text: #777E87
+   ========================================================================== */
+
+:root {
+    --aka-navy: #101827;
+    --aka-navy-deep: #0B111C;
+    --aka-charcoal: #202938;
+    --aka-gold: #C5A16C;
+    --aka-gold-light: #D8BA8E;
+    --aka-gold-dark: #A6824E;
+    --aka-bg: #FAFAF8;
+    --aka-ivory: #F3F1EC;
+    --aka-white: #FFFFFF;
+    --aka-text: #252A33;
+    --aka-muted: #777E87;
+    --aka-border: rgba(16, 24, 39, 0.10);
+    --aka-border-gold: rgba(197, 161, 108, 0.35);
+
+    --font-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Inter', 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    --shadow-sm: 0 4px 20px rgba(16, 24, 39, 0.05);
+    --shadow-md: 0 12px 36px rgba(16, 24, 39, 0.08);
+    --shadow-lg: 0 24px 60px rgba(16, 24, 39, 0.14);
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Base & Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    color: var(--aka-text);
+    background-color: var(--aka-bg);
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
+    color: var(--aka-navy);
+    line-height: 1.25;
+    margin-top: 0;
+    font-weight: 600;
+}
+
+p {
+    margin-top: 0;
+    color: var(--aka-muted);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.aka-container {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+@media (max-width: 575px) {
+    .aka-container {
+        padding: 0 18px;
+    }
+}
+
+/* Page Preloader */
+.aka-preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: var(--aka-navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.aka-preloader.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.aka-preloader-inner {
+    text-align: center;
+}
+
+.aka-preloader-mark {
+    width: 52px;
+    height: 52px;
+    border: 1.5px solid rgba(197, 161, 108, 0.25);
+    border-top-color: var(--aka-gold);
+    border-radius: 50%;
+    animation: akaSpin 0.9s linear infinite;
+    margin: 0 auto 14px;
+}
+
+.aka-preloader-text {
+    font-family: var(--font-serif);
+    color: var(--aka-gold);
+    font-size: 0.85rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+}
+
+@keyframes akaSpin {
+    to { transform: rotate(360deg); }
+}
+
+/* Typography Helpers */
+.aka-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--aka-gold-dark);
+    margin-bottom: 14px;
+}
+
+.aka-eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1.5px;
+    background: var(--aka-gold);
+    display: inline-block;
+}
+
+.aka-eyebrow--light {
+    color: var(--aka-gold);
+}
+
+.aka-section-title {
+    font-size: clamp(2rem, 3.6vw, 2.85rem);
+    font-weight: 600;
+    color: var(--aka-navy);
+    margin-bottom: 18px;
+    letter-spacing: -0.01em;
+}
+
+.aka-section-title--light {
+    color: var(--aka-white);
+}
+
+.aka-lead {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--aka-muted);
+}
+
+.aka-lead--light {
+    color: rgba(255, 255, 255, 0.76);
+}
+
+/* Buttons */
+.aka-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 28px;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.aka-btn--gold {
+    background: var(--aka-gold);
+    color: var(--aka-navy);
+    border-color: var(--aka-gold);
+}
+
+.aka-btn--gold:hover {
+    background: var(--aka-gold-light);
+    border-color: var(--aka-gold-light);
+    color: var(--aka-navy);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(197, 161, 108, 0.28);
+}
+
+.aka-btn--navy {
+    background: var(--aka-navy);
+    color: var(--aka-white);
+    border-color: var(--aka-navy);
+}
+
+.aka-btn--navy:hover {
+    background: var(--aka-charcoal);
+    border-color: var(--aka-charcoal);
+    color: var(--aka-white);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.aka-btn--outline-light {
+    background: transparent;
+    color: var(--aka-white);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.aka-btn--outline-light:hover {
+    border-color: var(--aka-gold);
+    color: var(--aka-gold);
+    background: rgba(197, 161, 108, 0.08);
+    transform: translateY(-2px);
+}
+
+.aka-btn--outline-navy {
+    background: transparent;
+    color: var(--aka-navy);
+    border-color: rgba(16, 24, 39, 0.28);
+}
+
+.aka-btn--outline-navy:hover {
+    border-color: var(--aka-navy);
+    background: var(--aka-navy);
+    color: var(--aka-white);
+    transform: translateY(-2px);
+}
+
+.aka-btn--sm {
+    padding: 10px 20px;
+    font-size: 0.8125rem;
+}
+
+/* ==========================================================================
+   Section 1: Premium Navigation Header
+   ========================================================================== */
+.aka-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: var(--transition);
+}
+
+.aka-topbar {
+    background: rgba(11, 17, 28, 0.82);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.8rem;
+    transition: var(--transition);
+}
+
+.aka-header.is-scrolled .aka-topbar {
+    max-height: 0;
+    overflow: hidden;
+    border-bottom-color: transparent;
+    opacity: 0;
+}
+
+.aka-topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 0;
+    gap: 16px;
+}
+
+.aka-topbar-contact {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.aka-topbar-contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.aka-topbar-contact a i {
+    color: var(--aka-gold);
+    font-size: 0.78rem;
+}
+
+.aka-topbar-contact a:hover {
+    color: var(--aka-gold);
+}
+
+.aka-topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.aka-topbar-socials {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.aka-topbar-socials a {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.8rem;
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.aka-topbar-socials a:hover {
+    color: var(--aka-navy);
+    background: var(--aka-gold);
+    border-color: var(--aka-gold);
+}
+
+.aka-client-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--aka-gold);
+    font-weight: 600;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border: 1px solid rgba(197, 161, 108, 0.45);
+    border-radius: var(--radius-sm);
+}
+
+.aka-client-link:hover {
+    background: var(--aka-gold);
+    color: var(--aka-navy);
+}
+
+/* Main Navbar */
+.aka-nav {
+    background: rgba(16, 24, 39, 0.35);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: var(--transition);
+}
+
+.aka-header.is-scrolled .aka-nav {
+    background: rgba(255, 255, 255, 0.98);
+    border-bottom: 1px solid var(--aka-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.aka-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 78px;
+    gap: 20px;
+}
+
+.aka-logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.aka-logo img {
+    height: 46px;
+    width: auto;
+    object-fit: contain;
+}
+
+.aka-logo .logo-dark {
+    display: none;
+}
+
+.aka-header.is-scrolled .aka-logo .logo-light {
+    display: none;
+}
+
+.aka-header.is-scrolled .aka-logo .logo-dark {
+    display: block;
+}
+
+.aka-nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+.aka-nav-menu a {
+    position: relative;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 0.02em;
+    padding: 8px 0;
+}
+
+.aka-nav-menu a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 2px;
+    width: 0;
+    height: 1.5px;
+    background: var(--aka-gold);
+    transition: width 0.3s ease;
+}
+
+.aka-nav-menu a:hover::after,
+.aka-nav-menu a.is-active::after {
+    width: 100%;
+}
+
+.aka-nav-menu a:hover,
+.aka-nav-menu a.is-active {
+    color: var(--aka-gold);
+}
+
+.aka-header.is-scrolled .aka-nav-menu a {
+    color: var(--aka-navy);
+}
+
+.aka-header.is-scrolled .aka-nav-menu a:hover,
+.aka-header.is-scrolled .aka-nav-menu a.is-active {
+    color: var(--aka-gold-dark);
+}
+
+.aka-nav-cta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.aka-hamburger {
+    display: none;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: var(--radius-sm);
+    width: 42px;
+    height: 42px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.aka-hamburger span {
+    display: block;
+    width: 20px;
+    height: 1.8px;
+    background: var(--aka-white);
+    transition: var(--transition);
+}
+
+.aka-header.is-scrolled .aka-hamburger {
+    border-color: var(--aka-border);
+}
+
+.aka-header.is-scrolled .aka-hamburger span {
+    background: var(--aka-navy);
+}
+
+@media (max-width: 1120px) {
+    .aka-nav-menu,
+    .aka-nav-cta .aka-btn {
+        display: none;
+    }
+    .aka-hamburger {
+        display: inline-flex;
+    }
+}
+
+@media (max-width: 767px) {
+    .aka-topbar {
+        display: none;
+    }
+    .aka-nav-inner {
+        height: 68px;
+    }
+    .aka-logo img {
+        height: 38px;
+    }
+}
+
+/* Mobile Drawer */
+.aka-mobile-drawer {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    visibility: hidden;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.aka-mobile-drawer.is-open {
+    visibility: visible;
+    opacity: 1;
+}
+
+.aka-mobile-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(11, 17, 28, 0.72);
+    backdrop-filter: blur(4px);
+}
+
+.aka-mobile-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(360px, 88vw);
+    height: 100%;
+    background: var(--aka-navy);
+    color: var(--aka-white);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow-y: auto;
+    transform: translateX(100%);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    border-left: 1px solid rgba(197, 161, 108, 0.25);
+}
+
+.aka-mobile-drawer.is-open .aka-mobile-panel {
+    transform: translateX(0);
+}
+
+.aka-mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.aka-mobile-close {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: transparent;
+    color: var(--aka-white);
+    font-size: 1rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.aka-mobile-links {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 24px 0;
+}
+
+.aka-mobile-links a {
+    padding: 12px 14px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.88);
+    border-radius: var(--radius-sm);
+    border-left: 2px solid transparent;
+}
+
+.aka-mobile-links a:hover,
+.aka-mobile-links a.is-active {
+    background: rgba(197, 161, 108, 0.1);
+    color: var(--aka-gold);
+    border-left-color: var(--aka-gold);
+}
+
+.aka-mobile-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.aka-mobile-contact-item {
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.72);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.aka-mobile-contact-item i {
+    color: var(--aka-gold);
+}
+
+/* ==========================================================================
+   Section 2: Hero Banner
+   ========================================================================== */
+.aka-hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 165px 0 110px;
+    background-color: var(--aka-navy);
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.aka-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        105deg,
+        rgba(11, 17, 28, 0.93) 0%,
+        rgba(16, 24, 39, 0.84) 55%,
+        rgba(16, 24, 39, 0.62) 100%
+    );
+}
+
+.aka-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 780px;
+}
+
+.aka-hero-rule {
+    width: 64px;
+    height: 2px;
+    background: var(--aka-gold);
+    margin-bottom: 24px;
+}
+
+.aka-hero-kicker {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--aka-gold);
+    margin-bottom: 18px;
+}
+
+.aka-hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.45rem, 5vw, 4.15rem);
+    font-weight: 600;
+    color: var(--aka-white);
+    line-height: 1.14;
+    margin-bottom: 24px;
+    letter-spacing: -0.015em;
+}
+
+.aka-hero-desc {
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 620px;
+    margin-bottom: 36px;
+}
+
+.aka-hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.aka-scroll-indicator {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.aka-scroll-indicator span.line {
+    width: 1px;
+    height: 36px;
+    background: linear-gradient(to bottom, var(--aka-gold), transparent);
+}
+
+.aka-scroll-indicator:hover {
+    color: var(--aka-gold);
+}
+
+/* ==========================================================================
+   Section 3: Trust & Expertise Highlights Bar
+   ========================================================================== */
+.aka-stats-band {
+    background: var(--aka-white);
+    border-bottom: 1px solid var(--aka-border);
+    position: relative;
+    z-index: 3;
+}
+
+.aka-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.aka-stat-item {
+    padding: 36px 28px;
+    border-right: 1px solid var(--aka-border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.aka-stat-item:last-child {
+    border-right: none;
+}
+
+.aka-stat-number {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3vw, 2.75rem);
+    font-weight: 700;
+    color: var(--aka-navy);
+    line-height: 1.1;
+}
+
+.aka-stat-number .accent {
+    color: var(--aka-gold-dark);
+}
+
+.aka-stat-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--aka-text);
+    letter-spacing: 0.02em;
+}
+
+.aka-stat-sub {
+    font-size: 0.8rem;
+    color: var(--aka-muted);
+}
+
+@media (max-width: 991px) {
+    .aka-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .aka-stat-item:nth-child(2) {
+        border-right: none;
+    }
+    .aka-stat-item:nth-child(1),
+    .aka-stat-item:nth-child(2) {
+        border-bottom: 1px solid var(--aka-border);
+    }
+}
+
+@media (max-width: 575px) {
+    .aka-stats-grid {
+        grid-template-columns: 1fr;
+    }
+    .aka-stat-item {
+        border-right: none;
+        border-bottom: 1px solid var(--aka-border);
+        padding: 24px 16px;
+    }
+    .aka-stat-item:last-child {
+        border-bottom: none;
+    }
+}
+
+/* ==========================================================================
+   Generic Section Spacing & Backgrounds
+   ========================================================================== */
+.aka-section {
+    padding: 96px 0;
+}
+
+.aka-section--ivory {
+    background: var(--aka-ivory);
+}
+
+.aka-section--white {
+    background: var(--aka-white);
+}
+
+.aka-section--bg {
+    background: var(--aka-bg);
+}
+
+.aka-section--navy {
+    background: var(--aka-navy);
+    color: var(--aka-white);
+}
+
+@media (max-width: 767px) {
+    .aka-section {
+        padding: 68px 0;
+    }
+}
+
+.aka-section-header {
+    max-width: 680px;
+    margin-bottom: 52px;
+}
+
+.aka-section-header--center {
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.aka-section-header--center .aka-eyebrow {
+    justify-content: center;
+}
+
+.aka-section-header-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Section 4: About Our Firm
+   ========================================================================== */
+.aka-about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.08fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.aka-image-frame {
+    position: relative;
+    padding: 16px 16px 0 0;
+}
+
+.aka-image-frame::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 82%;
+    height: 85%;
+    border: 1.5px solid var(--aka-gold);
+    border-radius: var(--radius-sm);
+    z-index: 0;
+}
+
+.aka-image-frame-inner {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+}
+
+.aka-image-frame-inner img {
+    width: 100%;
+    aspect-ratio: 4 / 4.4;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.aka-image-frame:hover .aka-image-frame-inner img {
+    transform: scale(1.03);
+}
+
+.aka-legacy-badge {
+    position: absolute;
+    bottom: 24px;
+    left: -18px;
+    z-index: 2;
+    background: var(--aka-navy);
+    color: var(--aka-white);
+    padding: 18px 24px;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--aka-gold);
+    box-shadow: var(--shadow-md);
+}
+
+.aka-legacy-badge strong {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--aka-gold);
+    line-height: 1.1;
+}
+
+.aka-legacy-badge span {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.aka-pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 28px 0 34px;
+}
+
+.aka-pillar-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--aka-white);
+    border: 1px solid var(--aka-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--aka-navy);
+}
+
+.aka-pillar-item i {
+    color: var(--aka-gold-dark);
+    font-size: 0.95rem;
+}
+
+@media (max-width: 991px) {
+    .aka-about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .aka-legacy-badge {
+        left: 14px;
+        bottom: 14px;
+    }
+}
+
+@media (max-width: 575px) {
+    .aka-pillars-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   Section 5: Practice Areas
+   ========================================================================== */
+.aka-practice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+}
+
+.aka-practice-card {
+    background: var(--aka-white);
+    border: 1px solid var(--aka-border);
+    border-radius: var(--radius-sm);
+    padding: 36px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    transition: var(--transition);
+}
+
+.aka-practice-card::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    background: var(--aka-gold);
+    transition: width 0.35s ease;
+}
+
+.aka-practice-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--aka-border-gold);
+}
+
+.aka-practice-card:hover::after {
+    width: 100%;
+}
+
+.aka-practice-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: var(--radius-sm);
+    background: var(--aka-ivory);
+    color: var(--aka-navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 22px;
+    transition: var(--transition);
+}
+
+.aka-practice-card:hover .aka-practice-icon {
+    background: var(--aka-navy);
+    color: var(--aka-gold);
+}
+
+.aka-practice-card h3 {
+    font-size: 1.32rem;
+    margin-bottom: 12px;
+}
+
+.aka-practice-card p {
+    font-size: 0.935rem;
+    line-height: 1.68;
+    margin-bottom: 22px;
+}
+
+.aka-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--aka-navy);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.aka-card-link i {
+    color: var(--aka-gold-dark);
+    transition: transform 0.25s ease;
+}
+
+.aka-practice-card:hover .aka-card-link i,
+.aka-card-link:hover i {
+    transform: translateX(4px);
+}
+
+@media (max-width: 991px) {
+    .aka-practice-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 639px) {
+    .aka-practice-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   Section 6: Why Choose Us (Dark Navy + Gold)
+   ========================================================================== */
+.aka-why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.aka-why-card {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: var(--radius-sm);
+    padding: 34px 28px;
+    transition: var(--transition);
+}
+
+.aka-why-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(197, 161, 108, 0.45);
+    transform: translateY(-4px);
+}
+
+.aka-why-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(197, 161, 108, 0.4);
+    color: var(--aka-gold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    margin-bottom: 20px;
+}
+
+.aka-why-card h3 {
+    color: var(--aka-white);
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+.aka-why-card p {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.92rem;
+    line-height: 1.68;
+    margin-bottom: 0;
+}
+
+@media (max-width: 991px) {
+    .aka-why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 639px) {
+    .aka-why-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   Section 7: Meet Our Legal Team
+   ========================================================================== */
+.aka-team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 26px;
+}
+
+.aka-team-card {
+    background: var(--aka-white);
+    border: 1px solid var(--aka-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.aka-team-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--aka-border-gold);
+}
+
+.aka-team-photo {
+    position: relative;
+    overflow: hidden;
+    background: var(--aka-ivory);
+    aspect-ratio: 3 / 3.4;
+}
+
+.aka-team-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.6s ease;
+}
+
+.aka-team-card:hover .aka-team-photo img {
+    transform: scale(1.04);
+}
+
+.aka-team-body {
+    padding: 22px 20px;
+    border-top: 2px solid var(--aka-gold);
+}
+
+.aka-team-role {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--aka-gold-dark);
+    margin-bottom: 6px;
+}
+
+.aka-team-body h3 {
+    font-size: 1.18rem;
+    margin-bottom: 6px;
+}
+
+.aka-team-creds {
+    font-size: 0.82rem;
+    color: var(--aka-muted);
+    margin-bottom: 0;
+}
+
+@media (max-width: 1024px) {
+    .aka-team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 575px) {
+    .aka-team-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   Section 8: Our Approach / How We Work
+   ========================================================================== */
+.aka-process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    position: relative;
+}
+
+.aka-process-grid::before {
+    content: "";
+    position: absolute;
+    top: 34px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: var(--aka-border-gold);
+    z-index: 0;
+}
+
+.aka-process-step {
+    position: relative;
+    z-index: 1;
+    background: var(--aka-white);
+    border: 1px solid var(--aka-border);
+    border-radius: var(--radius-sm);
+    padding: 28px 24px;
+    transition: var(--transition);
+}
+
+.aka-process-step:hover {
+    border-color: var(--aka-gold);
+    box-shadow: var(--shadow-sm);
+}
+
+.aka-process-num {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--aka-navy);
+    color: var(--aka-gold);
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    border: 2px solid var(--aka-gold);
+}
+
+.aka-process-step h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.aka-process-step p {
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+@media (max-width: 991px) {
+    .aka-process-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .aka-process-grid::before {
+        display: none;
+    }
+    .aka-process-step {
+        display: flex;
+        align-items: flex-start;
+        gap: 18px;
+    }
+    .aka-process-num {
+        flex-shrink: 0;
+        margin-bottom: 0;
+    }
+}
+
+/* ==========================================================================
+   Section 9: Featured Legal Insights / Practice Guides
+   ========================================================================== */
+.aka-insights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.aka-insight-card {
+    background: var(--aka-white);
+    border: 1px solid var(--aka-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+}
+
+.aka-insight-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.aka-insight-img {
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+}
+
+.aka-insight-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.aka-insight-card:hover .aka-insight-img img {
+    transform: scale(1.05);
+}
+
+.aka-insight-body {
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.aka-insight-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--aka-gold-dark);
+    margin-bottom: 12px;
+}
+
+.aka-insight-body h3 {
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+}
+
+.aka-insight-body p {
+    font-size: 0.92rem;
+    flex: 1;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 991px) {
+    .aka-insights-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   Section 10: Client Standards & Confidentiality Slider
+   ========================================================================== */
+.aka-slider-wrap {
+    position: relative;
+}
+
+.aka-standards-track {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.aka-standard-card {
+    background: var(--aka-white);
+    border: 1px solid var(--aka-border);
+    border-top: 3px solid var(--aka-gold);
+    border-radius: var(--radius-sm);
+    padding: 34px 28px;
+    box-shadow: var(--shadow-sm);
+}
+
+.aka-standard-quote {
+    color: var(--aka-gold);
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+}
+
+.aka-standard-card h3 {
+    font-size: 1.22rem;
+    margin-bottom: 12px;
+}
+
+.aka-standard-card p {
+    font-size: 0.94rem;
+    line-height: 1.75;
+    margin-bottom: 18px;
+}
+
+.aka-standard-footer {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--aka-navy);
+}
+
+@media (max-width: 991px) {
+    .aka-standards-track {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   Section 11: FAQ Accordion
+   ========================================================================== */
+.aka-faq-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 56px;
+    align-items: start;
+}
+
+.aka-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.aka-faq-item {
+    background: var(--aka-white);
+    border: 1px solid var(--aka-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.aka-faq-item.is-open {
+    border-color: var(--aka-gold);
+    box-shadow: var(--shadow-sm);
+}
+
+.aka-faq-trigger {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    cursor: pointer;
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 600;
+    color: var(--aka-navy);
+}
+
+.aka-faq-trigger i {
+    color: var(--aka-gold-dark);
+    font-size: 0.9rem;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+}
+
+.aka-faq-item.is-open .aka-faq-trigger i {
+    transform: rotate(45deg);
+}
+
+.aka-faq-panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+}
+
+.aka-faq-panel-inner {
+    padding: 0 24px 22px;
+    font-size: 0.94rem;
+    line-height: 1.72;
+    color: var(--aka-muted);
+    border-top: 1px solid rgba(16, 24, 39, 0.06);
+    padding-top: 16px;
+}
+
+@media (max-width: 991px) {
+    .aka-faq-layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+}
+
+/* ==========================================================================
+   Section 12: Premium Consultation CTA
+   ========================================================================== */
+.aka-cta-band {
+    position: relative;
+    background: linear-gradient(135deg, var(--aka-navy-deep) 0%, var(--aka-navy) 60%, var(--aka-charcoal) 100%);
+    padding: 96px 0;
+    overflow: hidden;
+    text-align: center;
+}
+
+.aka-cta-band::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 1px solid rgba(197, 161, 108, 0.22);
+    pointer-events: none;
+}
+
+.aka-cta-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 740px;
+    margin: 0 auto;
+}
+
+.aka-cta-inner h2 {
+    font-size: clamp(2rem, 3.6vw, 2.85rem);
+    color: var(--aka-white);
+    margin-bottom: 18px;
+}
+
+.aka-cta-inner p {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 1.06rem;
+    margin-bottom: 34px;
+}
+
+.aka-cta-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Section 13: Premium Multi-Column Footer
+   ========================================================================== */
+.aka-footer {
+    background: var(--aka-navy-deep);
+    color: rgba(255, 255, 255, 0.75);
+    padding-top: 76px;
+}
+
+.aka-footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.8fr 1fr 1.15fr;
+    gap: 40px;
+    padding-bottom: 48px;
+}
+
+.aka-footer-logo img {
+    height: 46px;
+    width: auto;
+    margin-bottom: 18px;
+}
+
+.aka-footer-intro {
+    font-size: 0.9rem;
+    line-height: 1.72;
+    color: rgba(255, 255, 255, 0.68);
+    margin-bottom: 22px;
+}
+
+.aka-footer-socials {
+    display: flex;
+    gap: 10px;
+}
+
+.aka-footer-socials a {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+}
+
+.aka-footer-socials a:hover {
+    background: var(--aka-gold);
+    border-color: var(--aka-gold);
+    color: var(--aka-navy);
+}
+
+.aka-footer-title {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--aka-white);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(197, 161, 108, 0.3);
+}
+
+.aka-footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.aka-footer-links a {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.7);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.aka-footer-links a:hover {
+    color: var(--aka-gold);
+    transform: translateX(3px);
+}
+
+.aka-footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 0.88rem;
+}
+
+.aka-footer-contact-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.aka-footer-contact-row i {
+    color: var(--aka-gold);
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.aka-bci-disclaimer {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 22px 0;
+    font-size: 0.78rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.56);
+}
+
+.aka-bci-disclaimer strong {
+    color: var(--aka-gold);
+    font-weight: 600;
+}
+
+.aka-footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.aka-footer-legal {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.aka-footer-legal a:hover {
+    color: var(--aka-gold);
+}
+
+@media (max-width: 991px) {
+    .aka-footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 575px) {
+    .aka-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+}
+
+/* ==========================================================================
+   Inner Pages Hero & Content Styling
+   ========================================================================== */
+.aka-page-hero {
+    position: relative;
+    padding: 170px 0 84px;
+    background-color: var(--aka-navy);
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.aka-page-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        110deg,
+        rgba(11, 17, 28, 0.92) 0%,
+        rgba(16, 24, 39, 0.80) 100%
+    );
+}
+
+.aka-page-hero-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+}
+
+.aka-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.68);
+    margin-bottom: 16px;
+}
+
+.aka-breadcrumb a:hover {
+    color: var(--aka-gold);
+}
+
+.aka-page-hero h1 {
+    font-size: clamp(2.15rem, 4vw, 3.25rem);
+    color: var(--aka-white);
+    margin-bottom: 14px;
+}
+
+.aka-page-hero p {
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 0;
+}
+
+/* Contact & Legal Document Cards */
+.aka-contact-grid {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 44px;
+    align-items: start;
+}
+
+.aka-contact-info-card {
+    background: var(--aka-navy);
+    color: var(--aka-white);
+    border-radius: var(--radius-sm);
+    padding: 40px 34px;
+    border-top: 3px solid var(--aka-gold);
+}
+
+.aka-contact-info-card h2 {
+    color: var(--aka-white);
+    font-size: 1.75rem;
+    margin-bottom: 12px;
+}
+
+.aka-contact-info-card p.sub {
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: 28px;
+    font-size: 0.94rem;
+}
+
+.aka-contact-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.aka-contact-detail i {
+    color: var(--aka-gold);
+    font-size: 1.1rem;
+    margin-top: 4px;
+}
+
+.aka-contact-detail h4 {
+    color: var(--aka-gold);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.aka-contact-detail p,
+.aka-contact-detail a {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.92rem;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.aka-contact-detail a:hover {
+    color: var(--aka-gold);
+}
+
+.aka-form-card {
+    background: var(--aka-white);
+    border: 1px solid var(--aka-border);
+    border-radius: var(--radius-sm);
+    padding: 40px 36px;
+    box-shadow: var(--shadow-sm);
+}
+
+.aka-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.aka-form-full {
+    grid-column: 1 / -1;
+}
+
+.aka-field label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--aka-navy);
+    margin-bottom: 7px;
+    letter-spacing: 0.03em;
+}
+
+.aka-input,
+.aka-select,
+.aka-textarea {
+    width: 100%;
+    padding: 13px 15px;
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    color: var(--aka-text);
+    background: var(--aka-bg);
+    border: 1px solid rgba(16, 24, 39, 0.16);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.aka-input:focus,
+.aka-select:focus,
+.aka-textarea:focus {
+    outline: none;
+    border-color: var(--aka-gold);
+    background: var(--aka-white);
+    box-shadow: 0 0 0 3px rgba(197, 161, 108, 0.16);
+}
+
+.aka-textarea {
+    min-height: 136px;
+    resize: vertical;
+}
+
+.aka-alert-error {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #991B1B;
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 22px;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 991px) {
+    .aka-contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 575px) {
+    .aka-form-grid {
+        grid-template-columns: 1fr;
+    }
+    .aka-form-card,
+    .aka-contact-info-card {
+        padding: 28px 20px;
+    }
+}
+
+/* Gallery Grid */
+.aka-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.aka-gallery-card {
+    background: var(--aka-white);
+    border: 1px solid var(--aka-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.aka-gallery-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.aka-gallery-img {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+}
+
+.aka-gallery-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.aka-gallery-card:hover .aka-gallery-img img {
+    transform: scale(1.05);
+}
+
+.aka-gallery-caption {
+    padding: 16px 20px;
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    color: var(--aka-navy);
+    border-top: 1px solid var(--aka-border);
+}
+
+@media (max-width: 991px) {
+    .aka-gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 575px) {
+    .aka-gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Legal Prose (Privacy Policy & Terms) */
+.aka-legal-doc {
+    max-width: 880px;
+    margin: 0 auto;
+    background: var(--aka-white);
+    border: 1px solid var(--aka-border);
+    border-radius: var(--radius-sm);
+    padding: 48px;
+    box-shadow: var(--shadow-sm);
+}
+
+.aka-legal-doc h2 {
+    font-size: 1.55rem;
+    margin-top: 32px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--aka-border);
+}
+
+.aka-legal-doc h2:first-child {
+    margin-top: 0;
+}
+
+.aka-legal-doc p,
+.aka-legal-doc li {
+    font-size: 0.96rem;
+    line-height: 1.8;
+    color: var(--aka-text);
+}
+
+@media (max-width: 575px) {
+    .aka-legal-doc {
+        padding: 28px 20px;
+    }
+}
+
+/* ==========================================================================
+   Floating Actions (Back to Top + Consultation Button)
+   ========================================================================== */
+.aka-floating-cta {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 900;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+.aka-float-consult {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--aka-navy);
+    color: var(--aka-gold);
+    border: 1px solid var(--aka-gold);
+    padding: 11px 18px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+}
+
+.aka-float-consult:hover {
+    background: var(--aka-gold);
+    color: var(--aka-navy);
+    transform: translateY(-2px);
+}
+
+.aka-back-to-top {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--aka-white);
+    color: var(--aka-navy);
+    border: 1px solid var(--aka-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.aka-back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.aka-back-to-top:hover {
+    background: var(--aka-navy);
+    color: var(--aka-gold);
+}
+
+@media (max-width: 575px) {
+    .aka-float-consult span {
+        display: none;
+    }
+    .aka-float-consult {
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   Scroll Reveal Animations
+   ========================================================================== */
+.aka-reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aka-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ==========================================================================
+   MASTER UPGRADE: Scroll Progress, Section Backgrounds, Motion & Widgets
+   ========================================================================== */
+
+/* Scroll Progress Indicator */
+.aka-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--aka-gold-dark), var(--aka-gold-light));
+    z-index: 1200;
+    transition: width 0.08s linear;
+    pointer-events: none;
+}
+
+/* Hamburger-to-Close Animation */
+.aka-hamburger.is-active span:nth-child(1) {
+    transform: translateY(6.8px) rotate(45deg);
+}
+.aka-hamburger.is-active span:nth-child(2) {
+    opacity: 0;
+}
+.aka-hamburger.is-active span:nth-child(3) {
+    transform: translateY(-6.8px) rotate(-45deg);
+}
+
+/* Section 02: Cinematic Hero Enhancements */
+.aka-hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.04);
+    animation: akaHeroZoom 22s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+@keyframes akaHeroZoom {
+    from { transform: scale(1.02); }
+    to { transform: scale(1.1); }
+}
+
+.aka-hero-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(197, 161, 108, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(197, 161, 108, 0.05) 1px, transparent 1px);
+    background-size: 96px 96px;
+    mask-image: radial-gradient(circle at 70% 45%, black 15%, transparent 75%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.aka-hero-glow {
+    position: absolute;
+    top: -15%;
+    right: -10%;
+    width: 55vw;
+    height: 55vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(197, 161, 108, 0.14) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.aka-hero-side-label {
+    position: absolute;
+    right: 36px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    transform-origin: center;
+    z-index: 2;
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: rgba(197, 161, 108, 0.68);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+@media (max-width: 1199px) {
+    .aka-hero-side-label {
+        display: none;
+    }
+}
+
+.aka-hero-rule {
+    width: 0;
+    animation: akaDrawLine 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
+}
+
+@keyframes akaDrawLine {
+    to { width: 72px; }
+}
+
+.aka-word-reveal {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(18px);
+    animation: akaWordIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes akaWordIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Section 03: Gold Grid & Glow */
+.aka-stats-band--grid {
+    background-color: var(--aka-bg);
+    background-image:
+        linear-gradient(to right, rgba(197, 161, 108, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(197, 161, 108, 0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+/* Section 04: About Decorative Letterforms & Clip Reveal */
+.aka-section--about-art {
+    position: relative;
+    overflow: hidden;
+    background: var(--aka-ivory);
+}
+
+.aka-deco-letterform {
+    position: absolute;
+    right: -2%;
+    bottom: -4%;
+    font-family: var(--font-serif);
+    font-size: clamp(10rem, 22vw, 20rem);
+    font-weight: 700;
+    line-height: 0.85;
+    color: rgba(197, 161, 108, 0.08);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+}
+
+.aka-gold-orbit {
+    position: absolute;
+    top: -120px;
+    left: -120px;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    border: 1px dashed rgba(197, 161, 108, 0.25);
+    animation: akaSpin 60s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.aka-clip-reveal img {
+    clip-path: inset(8% 0 0 0);
+    transition: clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s ease;
+}
+
+.aka-clip-reveal.is-visible img {
+    clip-path: inset(0 0 0 0);
+}
+
+/* Section 05: Deep Navy Practice Areas Showcase */
+.aka-section--practice-navy {
+    position: relative;
+    background: radial-gradient(circle at 18% 20%, rgba(197, 161, 108, 0.08), transparent 45%),
+                linear-gradient(180deg, #0B1220 0%, #111827 100%);
+    color: var(--aka-white);
+    overflow: hidden;
+}
+
+.aka-section--practice-navy::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(197, 161, 108, 0.14) 1px, transparent 1px);
+    background-size: 34px 34px;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.aka-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 34px;
+    position: relative;
+    z-index: 2;
+}
+
+.aka-filter-btn {
+    padding: 9px 18px;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    border: 1px solid rgba(197, 161, 108, 0.35);
+    background: transparent;
+    color: rgba(255, 255, 255, 0.78);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.aka-filter-btn:hover,
+.aka-filter-btn.is-active {
+    background: var(--aka-gold);
+    border-color: var(--aka-gold);
+    color: var(--aka-navy);
+}
+
+.aka-filter-bar--light .aka-filter-btn {
+    color: var(--aka-navy);
+    border-color: rgba(16, 24, 39, 0.2);
+}
+
+.aka-filter-bar--light .aka-filter-btn:hover,
+.aka-filter-bar--light .aka-filter-btn.is-active {
+    background: var(--aka-navy);
+    border-color: var(--aka-navy);
+    color: var(--aka-gold);
+}
+
+.aka-practice-showcase {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    position: relative;
+    z-index: 2;
+}
+
+.aka-section--practice-navy .aka-practice-card {
+    background: rgba(255, 255, 255, 0.035);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.aka-section--practice-navy .aka-practice-card h3 {
+    color: var(--aka-white);
+}
+
+.aka-section--practice-navy .aka-practice-card p {
+    color: rgba(255, 255, 255, 0.74);
+}
+
+.aka-section--practice-navy .aka-practice-icon {
+    background: rgba(197, 161, 108, 0.12);
+    color: var(--aka-gold);
+}
+
+.aka-section--practice-navy .aka-practice-card:hover .aka-practice-icon {
+    background: var(--aka-gold);
+    color: var(--aka-navy);
+}
+
+.aka-section--practice-navy .aka-card-link {
+    color: var(--aka-gold);
+}
+
+.aka-practice-card--featured {
+    grid-column: span 2;
+    background: linear-gradient(135deg, rgba(197, 161, 108, 0.14) 0%, rgba(16, 24, 39, 0.9) 100%) !important;
+    border-color: rgba(197, 161, 108, 0.42) !important;
+}
+
+.aka-practice-card.is-hidden {
+    display: none;
+}
+
+@media (max-width: 991px) {
+    .aka-practice-showcase {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .aka-practice-card--featured {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 639px) {
+    .aka-practice-showcase {
+        grid-template-columns: 1fr;
+    }
+    .aka-practice-card--featured {
+        grid-column: span 1;
+    }
+}
+
+/* Section 06: Dark Charcoal Why Choose Us + Interactive Tabs */
+.aka-section--why-charcoal {
+    position: relative;
+    background: linear-gradient(135deg, #171F2E 0%, #202938 60%, #141B28 100%);
+    color: var(--aka-white);
+    overflow: hidden;
+}
+
+.aka-why-tabs-layout {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 40px;
+    align-items: stretch;
+}
+
+.aka-why-tab-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.aka-why-tab-btn {
+    width: 100%;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-left: 3px solid transparent;
+    border-radius: var(--radius-sm);
+    padding: 18px 22px;
+    color: rgba(255, 255, 255, 0.82);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.aka-why-tab-btn .left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.aka-why-tab-btn i.icon {
+    color: var(--aka-gold);
+    width: 24px;
+    text-align: center;
+}
+
+.aka-why-tab-btn.is-active,
+.aka-why-tab-btn:hover {
+    background: rgba(197, 161, 108, 0.1);
+    border-color: rgba(197, 161, 108, 0.35);
+    border-left-color: var(--aka-gold);
+    color: var(--aka-white);
+}
+
+.aka-why-detail-box {
+    background: rgba(11, 18, 32, 0.72);
+    border: 1px solid rgba(197, 161, 108, 0.28);
+    border-radius: var(--radius-sm);
+    padding: 44px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.aka-why-tab-panel {
+    display: none;
+    animation: akaFadeSlide 0.35s ease;
+}
+
+.aka-why-tab-panel.is-active {
+    display: block;
+}
+
+@keyframes akaFadeSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.aka-why-tab-panel h3 {
+    color: var(--aka-white);
+    font-size: 1.85rem;
+    margin-bottom: 16px;
+}
+
+.aka-why-tab-panel p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.02rem;
+    line-height: 1.8;
+    margin-bottom: 24px;
+}
+
+@media (max-width: 991px) {
+    .aka-why-tabs-layout {
+        grid-template-columns: 1fr;
+    }
+    .aka-why-detail-box {
+        padding: 32px 24px;
+    }
+}
+
+/* Section 07: Team Gold Frame & Profile Modal */
+.aka-section--team-ivory {
+    background: var(--aka-ivory);
+    background-image: radial-gradient(rgba(16, 24, 39, 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+.aka-team-frame {
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(197, 161, 108, 0);
+    pointer-events: none;
+    transition: border-color 0.4s ease;
+}
+
+.aka-team-card:hover .aka-team-frame {
+    border-color: rgba(197, 161, 108, 0.75);
+}
+
+.aka-team-profile-btn {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    transform: translate(-50%, 10px);
+    opacity: 0;
+    background: rgba(16, 24, 39, 0.92);
+    color: var(--aka-gold);
+    border: 1px solid var(--aka-gold);
+    border-radius: 999px;
+    padding: 8px 16px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.aka-team-card:hover .aka-team-profile-btn,
+.aka-team-card:focus-within .aka-team-profile-btn {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+@media (hover: none) {
+    .aka-team-profile-btn {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/* Modal */
+.aka-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(11, 18, 32, 0.78);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.aka-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.aka-modal-dialog {
+    background: var(--aka-white);
+    border-radius: var(--radius-sm);
+    max-width: 680px;
+    width: 100%;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    border-top: 3px solid var(--aka-gold);
+}
+
+.aka-modal-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.aka-modal-body {
+    padding: 34px 30px;
+}
+
+.aka-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--aka-border);
+    background: var(--aka-white);
+    color: var(--aka-navy);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 639px) {
+    .aka-modal-dialog {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+    .aka-modal-img {
+        max-height: 260px;
+    }
+}
+
+/* Section 08: 5-Step Interactive Horizontal Timeline */
+.aka-section--timeline {
+    background: linear-gradient(160deg, #0B1220 0%, #111827 55%, #202938 100%);
+    color: var(--aka-white);
+}
+
+.aka-timeline-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+}
+
+.aka-timeline-line {
+    position: absolute;
+    top: 26px;
+    left: 6%;
+    right: 6%;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.12);
+    z-index: 0;
+}
+
+.aka-timeline-step {
+    position: relative;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-sm);
+    padding: 24px 18px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.aka-timeline-step.is-active,
+.aka-timeline-step:hover {
+    background: rgba(197, 161, 108, 0.1);
+    border-color: var(--aka-gold);
+    transform: translateY(-4px);
+}
+
+.aka-timeline-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--aka-navy-deep);
+    border: 2px solid rgba(197, 161, 108, 0.5);
+    color: var(--aka-gold);
+    font-family: var(--font-serif);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    transition: var(--transition);
+}
+
+.aka-timeline-step.is-active .aka-timeline-badge {
+    background: var(--aka-gold);
+    color: var(--aka-navy);
+    border-color: var(--aka-gold);
+}
+
+.aka-timeline-step h3 {
+    color: var(--aka-white);
+    font-size: 1.08rem;
+    margin-bottom: 8px;
+}
+
+.aka-timeline-step p {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.86rem;
+    line-height: 1.65;
+    margin-bottom: 0;
+}
+
+@media (max-width: 1024px) {
+    .aka-timeline-track {
+        grid-template-columns: 1fr;
+    }
+    .aka-timeline-line {
+        display: none;
+    }
+    .aka-timeline-step {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+    }
+    .aka-timeline-badge {
+        flex-shrink: 0;
+        margin-bottom: 0;
+    }
+}
+
+/* Section 10: Navy Glow & Carousel Controls */
+.aka-section--standards-navy {
+    position: relative;
+    background: radial-gradient(circle at 50% 0%, rgba(197, 161, 108, 0.15), transparent 55%), var(--aka-navy);
+    color: var(--aka-white);
+    overflow: hidden;
+}
+
+.aka-quote-watermark {
+    position: absolute;
+    top: 20px;
+    left: 4%;
+    font-family: var(--font-serif);
+    font-size: 14rem;
+    line-height: 1;
+    color: rgba(197, 161, 108, 0.06);
+    pointer-events: none;
+    user-select: none;
+}
+
+.aka-carousel-slide {
+    display: none;
+    animation: akaFadeSlide 0.4s ease;
+}
+
+.aka-carousel-slide.is-active {
+    display: block;
+}
+
+.aka-carousel-card {
+    max-width: 820px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(197, 161, 108, 0.3);
+    border-radius: var(--radius-sm);
+    padding: 46px 42px;
+    text-align: center;
+}
+
+.aka-carousel-card h3 {
+    color: var(--aka-white);
+    font-size: 1.75rem;
+    margin-bottom: 16px;
+}
+
+.aka-carousel-card p {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 1.06rem;
+    line-height: 1.85;
+    margin-bottom: 22px;
+}
+
+.aka-carousel-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 28px;
+}
+
+.aka-carousel-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(197, 161, 108, 0.45);
+    background: transparent;
+    color: var(--aka-gold);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.aka-carousel-btn:hover {
+    background: var(--aka-gold);
+    color: var(--aka-navy);
+}
+
+.aka-carousel-dots {
+    display: flex;
+    gap: 8px;
+}
+
+.aka-carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+    padding: 0;
+    transition: var(--transition);
+}
+
+.aka-carousel-dot.is-active {
+    background: var(--aka-gold);
+    width: 26px;
+    border-radius: 999px;
+}
+
+/* Section 12: Cinematic Consultation CTA Background */
+.aka-cta-band--cinematic {
+    background-color: var(--aka-navy-deep);
+    background-size: cover;
+    background-position: center;
+}
+
+.aka-cta-band--cinematic::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(11, 18, 32, 0.92), rgba(17, 24, 39, 0.84));
+    z-index: 1;
+}
+
+
+/* ==========================================================================
+   UNIQUE SECTION-BY-SECTION ANIMATIONS & HERO VIDEO
+   ========================================================================== */
+
+/* Hero Background Video */
+.aka-hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* 1. Stats Band: Alternating Slide + Growing Gold Dividers */
+.aka-anim-stat {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.aka-anim-stat:nth-child(even) {
+    transform: translateY(-20px);
+}
+.aka-anim-stat.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 2. About Section: Horizontal Curtain Wipe & Slide-from-Right */
+.aka-anim-curtain {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+    transition: clip-path 1s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+.aka-anim-curtain.is-visible {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+}
+
+.aka-anim-from-right {
+    opacity: 0;
+    transform: translateX(36px);
+    transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.aka-anim-from-right.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.aka-anim-from-left {
+    opacity: 0;
+    transform: translateX(-36px);
+    transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.aka-anim-from-left.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* 3. Practice Areas: 3D Perspective Unfold */
+.aka-anim-flip {
+    opacity: 0;
+    transform: perspective(900px) rotateX(14deg) translateY(24px);
+    transform-origin: top center;
+    transition: opacity 0.7s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.aka-anim-flip.is-visible {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) translateY(0);
+}
+
+/* 4. Why Choose Us: Moving Diagonal Gold Sheen */
+.aka-section--why-charcoal::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        115deg,
+        transparent 40%,
+        rgba(197, 161, 108, 0.05) 50%,
+        transparent 60%
+    );
+    animation: akaGoldSweep 14s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes akaGoldSweep {
+    0% { transform: translateX(-25%) translateY(-10%); }
+    50% { transform: translateX(25%) translateY(10%); }
+    100% { transform: translateX(-25%) translateY(-10%); }
+}
+
+/* 5. Team Cards: Zoom-Settle Portrait Reveal */
+.aka-anim-zoom-settle {
+    opacity: 0;
+    transform: scale(0.94);
+    transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.aka-anim-zoom-settle.is-visible {
+    opacity: 1;
+    transform: scale(1);
+}
+.aka-anim-zoom-settle .aka-team-photo img {
+    transform: scale(1.12);
+    transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.aka-anim-zoom-settle.is-visible .aka-team-photo img {
+    transform: scale(1);
+}
+.aka-anim-zoom-settle:hover .aka-team-photo img {
+    transform: scale(1.05);
+}
+
+/* 6. Timeline: Animated Gold Line Draw */
+.aka-timeline-line::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--aka-gold-dark), var(--aka-gold-light));
+    transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.aka-timeline-track.is-visible .aka-timeline-line::after {
+    width: 100%;
+}
+
+/* 7. Insights: Floating Background Typography */
+.aka-insights-watermark {
+    position: absolute;
+    top: 30px;
+    left: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(5rem, 12vw, 10rem);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: rgba(16, 24, 39, 0.03);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    animation: akaFloatDrift 24s ease-in-out infinite alternate;
+}
+
+@keyframes akaFloatDrift {
+    from { transform: translateX(-3%); }
+    to { transform: translateX(6%); }
+}
+
+/* 8. Standards Carousel: Floating Quote & Scale Slide */
+.aka-quote-watermark {
+    animation: akaFloatQuote 7s ease-in-out infinite alternate;
+}
+
+@keyframes akaFloatQuote {
+    from { transform: translateY(0px); }
+    to { transform: translateY(-16px); }
+}
+
+.aka-carousel-slide.is-active .aka-carousel-card {
+    animation: akaScaleIn 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes akaScaleIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+
+/* ==========================================================================
+   PREMIUM SECTION BACKGROUNDS (IMAGES / VIDEO / EFFECTS) & CARD UPGRADES
+   ========================================================================== */
+
+/* Shared Background Image Layer for Sections */
+.aka-sec-bg-img {
+    position: relative;
+    overflow: hidden;
+}
+.aka-sec-bg-layer {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0.14;
+    transform: scale(1.04);
+    animation: akaHeroZoom 26s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: 0;
+}
+.aka-sec-bg-layer--light {
+    opacity: 0.055;
+    filter: grayscale(35%);
+}
+.aka-sec-pattern {
+    position: absolute;
+    inset: 0;
+    background-repeat: repeat;
+    opacity: 0.045;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Section 03: Upgraded Stats Cards */
+.aka-stat-item {
+    position: relative;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(6px);
+    transition: var(--transition);
+}
+.aka-stat-item:hover {
+    background: var(--aka-white);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+    z-index: 2;
+}
+.aka-stat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(197, 161, 108, 0.14);
+    color: var(--aka-gold-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+}
+
+/* Section 04: Ensure About Image is Always Visible & Add Founder Mini-Card */
+.aka-about-photo-wrap {
+    opacity: 1 !important;
+    transform: none !important;
+}
+.aka-founder-strip {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    background: var(--aka-white);
+    border: 1px solid var(--aka-border);
+    border-left: 3px solid var(--aka-gold);
+    border-radius: var(--radius-sm);
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+}
+.aka-founder-strip img {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: top center;
+    border: 2px solid var(--aka-gold);
+    flex-shrink: 0;
+}
+
+/* Section 05: Practice Card Index & Luxury Glass */
+.aka-section--practice-navy .aka-practice-card {
+    backdrop-filter: blur(8px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+.aka-practice-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+.aka-practice-num {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: rgba(197, 161, 108, 0.38);
+    line-height: 1;
+}
+
+/* Section 06: Why Choose Us Luxury Detail Box */
+.aka-why-detail-box {
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    position: relative;
+}
+.aka-why-detail-box::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border-top: 2px solid rgba(197, 161, 108, 0.45);
+    border-right: 2px solid rgba(197, 161, 108, 0.45);
+    pointer-events: none;
+}
+
+/* Section 09: Insights Category Pill */
+.aka-insight-pill {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    background: rgba(16, 24, 39, 0.88);
+    color: var(--aka-gold);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid rgba(197, 161, 108, 0.4);
+}
+.aka-insight-img {
+    position: relative;
+}
+
+/* Section 11: FAQ Numbered Badge */
+.aka-faq-item {
+    border-left: 3px solid transparent;
+}
+.aka-faq-item.is-open {
+    border-left-color: var(--aka-gold);
+}
+
+
+/* ==========================================================================
+   SECTION 08 FIX: Clean Top-Rail Timeline & Mouse-Move Interactive Background
+   ========================================================================== */
+.aka-section--timeline {
+    background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 50%), rgba(197, 161, 108, 0.14), transparent 65%),
+                linear-gradient(160deg, #0B1220 0%, #111827 55%, #1A2334 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.aka-approach-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.aka-section--timeline .aka-timeline-track {
+    padding-top: 68px;
+    gap: 20px;
+}
+
+.aka-section--timeline .aka-timeline-line {
+    top: 23px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: rgba(197, 161, 108, 0.2);
+    z-index: 0;
+}
+
+.aka-section--timeline .aka-timeline-step {
+    position: relative;
+    overflow: visible;
+    background: rgba(16, 24, 39, 0.72);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 2px solid rgba(197, 161, 108, 0.25);
+    padding: 26px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.aka-section--timeline .aka-timeline-step.is-active,
+.aka-section--timeline .aka-timeline-step:hover {
+    background: rgba(197, 161, 108, 0.12);
+    border-color: rgba(197, 161, 108, 0.6);
+    border-top-color: var(--aka-gold);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+}
+
+.aka-section--timeline .aka-timeline-badge {
+    position: absolute;
+    top: -68px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 46px;
+    height: 46px;
+    margin-bottom: 0;
+    background: #0E1626;
+    z-index: 2;
+    box-shadow: 0 0 0 6px #0E1626;
+}
+
+.aka-section--timeline .aka-timeline-step.is-active .aka-timeline-badge {
+    background: var(--aka-gold);
+    color: var(--aka-navy);
+    box-shadow: 0 0 0 6px #0E1626, 0 0 22px rgba(197, 161, 108, 0.45);
+}
+
+@media (max-width: 1024px) {
+    .aka-section--timeline .aka-timeline-track {
+        padding-top: 0;
+    }
+    .aka-section--timeline .aka-timeline-step {
+        flex-direction: row;
+        align-items: flex-start;
+        padding: 22px 20px;
+    }
+    .aka-section--timeline .aka-timeline-badge {
+        position: static;
+        transform: none;
+        box-shadow: none;
+        flex-shrink: 0;
+    }
+}
+
+
+/* ==========================================================================
+   SECTION 06 (#why-choose-us): Architectural Pinstripe & Gold Ambient Orbs
+   ========================================================================== */
+.aka-section--why-charcoal {
+    background: radial-gradient(circle at 82% 22%, rgba(197, 161, 108, 0.14), transparent 46%),
+                radial-gradient(circle at 14% 80%, rgba(197, 161, 108, 0.09), transparent 44%),
+                linear-gradient(135deg, #141B29 0%, #1D2636 55%, #111827 100%);
+}
+
+.aka-why-bg-art {
+    position: absolute;
+    inset: 0;
+    background-image:
+        repeating-linear-gradient(
+            -45deg,
+            rgba(197, 161, 108, 0.035) 0px,
+            rgba(197, 161, 108, 0.035) 1px,
+            transparent 1px,
+            transparent 28px
+        ),
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: auto, 120px 120px;
+    pointer-events: none;
+    z-index: 0;
+}

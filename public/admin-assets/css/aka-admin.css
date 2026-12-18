@@ -1,0 +1,419 @@
+/* ==========================================================================
+   Anand Kashyap & Associates — Corporate Law Firm Admin Design System
+   ========================================================================== */
+
+:root {
+    --aka-navy: #101827;
+    --aka-navy-deep: #0B1220;
+    --aka-charcoal: #202938;
+    --aka-gold: #C5A16C;
+    --aka-gold-dark: #A6824E;
+    --aka-bg: #F6F5F0;
+    --aka-ivory: #F3F1EC;
+    --aka-white: #FFFFFF;
+    --aka-text: #1F2937;
+    --aka-muted: #6B7280;
+    --aka-border: rgba(16, 24, 39, 0.09);
+    --aka-serif: 'Playfair Display', Georgia, serif;
+    --aka-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+    font-family: var(--aka-sans);
+    background-color: var(--aka-bg) !important;
+    color: var(--aka-text);
+    zoom: 100% !important;
+}
+
+/* Sidebar: Deep Midnight Navy & Champagne Gold */
+.leftside-menu {
+    background: var(--aka-navy-deep) !important;
+    border-right: 1px solid rgba(197, 161, 108, 0.16);
+    box-shadow: 4px 0 24px rgba(11, 18, 32, 0.14);
+}
+
+.leftside-menu .logo {
+    background: var(--aka-navy-deep) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 14px 16px;
+}
+
+.side-nav .side-nav-title {
+    color: rgba(197, 161, 108, 0.78) !important;
+    font-size: 0.68rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase;
+    padding-top: 18px !important;
+}
+
+.side-nav .side-nav-link {
+    color: rgba(255, 255, 255, 0.78) !important;
+    font-size: 0.88rem !important;
+    font-weight: 500;
+    padding: 11px 22px !important;
+    border-left: 3px solid transparent;
+    transition: all 0.22s ease;
+}
+
+.side-nav .side-nav-link i {
+    color: var(--aka-gold) !important;
+    opacity: 0.85;
+}
+
+.side-nav .side-nav-link:hover,
+.side-nav .menuitem-active > .side-nav-link {
+    color: var(--aka-white) !important;
+    background: rgba(197, 161, 108, 0.10) !important;
+    border-left-color: var(--aka-gold);
+}
+
+.side-nav-second-level li a {
+    color: rgba(255, 255, 255, 0.68) !important;
+    font-size: 0.84rem !important;
+    padding: 8px 20px 8px 48px !important;
+    transition: all 0.2s ease;
+}
+
+.side-nav-second-level li a:hover,
+.side-nav-second-level li.menuitem-active a {
+    color: var(--aka-gold) !important;
+}
+
+/* Topbar */
+.navbar-custom {
+    background: var(--aka-white) !important;
+    border-bottom: 1px solid var(--aka-border);
+    box-shadow: 0 2px 14px rgba(16, 24, 39, 0.04) !important;
+    min-height: 68px;
+}
+
+.aka-admin-topbar-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px;
+    background: var(--aka-ivory);
+    border: 1px solid rgba(197, 161, 108, 0.35);
+    border-radius: 999px;
+    color: var(--aka-navy);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.aka-admin-topbar-badge i {
+    color: var(--aka-gold-dark);
+}
+
+/* Page Titles */
+.page-title-box {
+    padding: 24px 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.page-title-box .page-title {
+    font-family: var(--aka-serif);
+    font-size: 1.65rem !important;
+    font-weight: 700 !important;
+    color: var(--aka-navy) !important;
+    margin: 0 !important;
+    line-height: 1.25 !important;
+}
+
+/* Cards: Industry-Standard Law Firm Cards */
+.card {
+    background: var(--aka-white) !important;
+    border: 1px solid var(--aka-border) !important;
+    border-top: 3px solid rgba(197, 161, 108, 0.55) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 18px rgba(16, 24, 39, 0.045) !important;
+    margin-bottom: 22px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-body {
+    padding: 24px !important;
+}
+
+.card .header-title,
+.card h4,
+.card h5 {
+    font-family: var(--aka-serif);
+    color: var(--aka-navy);
+    font-weight: 600;
+}
+
+/* Dashboard KPI Stat Cards */
+.aka-kpi-card {
+    border-top: 3px solid var(--aka-gold) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.aka-kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(16, 24, 39, 0.09) !important;
+}
+
+.aka-kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.aka-kpi-label {
+    font-family: var(--aka-sans);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--aka-muted);
+}
+
+.aka-kpi-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: var(--aka-ivory);
+    color: var(--aka-gold-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+}
+
+.aka-kpi-value {
+    font-family: var(--aka-serif);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--aka-navy);
+    margin-bottom: 6px;
+}
+
+.aka-kpi-sub {
+    font-size: 0.82rem;
+    color: var(--aka-muted);
+    margin: 0;
+}
+
+/* Welcome Banner */
+.aka-admin-hero {
+    background: linear-gradient(125deg, var(--aka-navy-deep) 0%, var(--aka-navy) 65%, var(--aka-charcoal) 100%);
+    color: var(--aka-white);
+    border-radius: 8px;
+    padding: 26px 30px;
+    margin: 22px 0 24px;
+    border-left: 4px solid var(--aka-gold);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    box-shadow: 0 10px 28px rgba(16, 24, 39, 0.14);
+}
+
+.aka-admin-hero h3 {
+    font-family: var(--aka-serif);
+    color: var(--aka-white);
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+}
+
+.aka-admin-hero p {
+    color: rgba(255, 255, 255, 0.72);
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.aka-admin-quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Forms: Clean Corporate Inputs */
+.form-label {
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+    color: var(--aka-navy) !important;
+    letter-spacing: 0.02em;
+    margin-bottom: 6px !important;
+}
+
+.form-control,
+.form-select {
+    background-color: #FAFAF8 !important;
+    border: 1px solid rgba(16, 24, 39, 0.16) !important;
+    border-radius: 6px !important;
+    padding: 10px 14px !important;
+    font-size: 0.9rem !important;
+    color: var(--aka-text) !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: var(--aka-white) !important;
+    border-color: var(--aka-gold) !important;
+    box-shadow: 0 0 0 3px rgba(197, 161, 108, 0.18) !important;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    font-size: 0.84rem !important;
+    letter-spacing: 0.02em;
+    padding: 9px 18px;
+    transition: all 0.2s ease;
+}
+
+.btn-sm {
+    padding: 6px 12px !important;
+    font-size: 0.78rem !important;
+}
+
+.btn-primary {
+    background-color: var(--aka-navy) !important;
+    border-color: var(--aka-navy) !important;
+    color: var(--aka-gold) !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--aka-charcoal) !important;
+    border-color: var(--aka-charcoal) !important;
+    color: var(--aka-white) !important;
+    transform: translateY(-1px);
+}
+
+.btn-gold {
+    background-color: var(--aka-gold) !important;
+    border-color: var(--aka-gold) !important;
+    color: var(--aka-navy) !important;
+}
+
+.btn-gold:hover {
+    background-color: #D8BA8E !important;
+    color: var(--aka-navy) !important;
+}
+
+.btn-secondary {
+    background-color: var(--aka-ivory) !important;
+    border-color: rgba(16, 24, 39, 0.18) !important;
+    color: var(--aka-navy) !important;
+}
+
+.btn-secondary:hover {
+    background-color: #E5E1D8 !important;
+}
+
+.btn-info {
+    background-color: rgba(197, 161, 108, 0.16) !important;
+    border-color: rgba(197, 161, 108, 0.45) !important;
+    color: var(--aka-navy) !important;
+}
+
+.btn-info:hover {
+    background-color: var(--aka-gold) !important;
+    color: var(--aka-navy) !important;
+}
+
+/* Tables */
+.table {
+    border-color: var(--aka-border) !important;
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: var(--aka-ivory) !important;
+    color: var(--aka-navy) !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    border-bottom: 2px solid rgba(197, 161, 108, 0.4) !important;
+    padding: 12px 14px !important;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 12px 14px !important;
+    vertical-align: middle !important;
+    font-size: 0.88rem;
+    border-color: var(--aka-border) !important;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(197, 161, 108, 0.05) !important;
+}
+
+/* Badges */
+.badge {
+    padding: 5px 10px !important;
+    font-weight: 600 !important;
+    font-size: 0.72rem !important;
+    letter-spacing: 0.04em;
+    border-radius: 999px !important;
+}
+
+/* Footer */
+.footer {
+    background: var(--aka-white) !important;
+    border-top: 1px solid var(--aka-border) !important;
+    color: var(--aka-muted) !important;
+    font-size: 0.82rem;
+}
+
+@media (max-width: 767px) {
+    .aka-admin-hero {
+        padding: 20px;
+    }
+    .card-body {
+        padding: 18px !important;
+    }
+}
+
+
+/* Pagination: Law Firm Bootstrap 5 Styling */
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 0;
+}
+
+.pagination .page-link {
+    color: var(--aka-navy) !important;
+    background-color: var(--aka-white) !important;
+    border: 1px solid rgba(16, 24, 39, 0.14) !important;
+    border-radius: 6px !important;
+    padding: 7px 13px !important;
+    font-size: 0.84rem !important;
+    font-weight: 600 !important;
+    line-height: 1.3;
+    transition: all 0.2s ease;
+}
+
+.pagination .page-link:hover {
+    background-color: var(--aka-ivory) !important;
+    border-color: var(--aka-gold) !important;
+    color: var(--aka-navy) !important;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--aka-navy) !important;
+    border-color: var(--aka-navy) !important;
+    color: var(--aka-gold) !important;
+}
+
+.pagination .page-item.disabled .page-link {
+    color: var(--aka-muted) !important;
+    background-color: #F3F4F6 !important;
+    border-color: rgba(16, 24, 39, 0.08) !important;
+}
