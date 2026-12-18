@@ -21,6 +21,7 @@ class TaskController extends Controller
     {
         $filter = (string) $request->query('filter', 'today');
         $search = trim((string) $request->query('q', ''));
+        $perPage = $this->resolvePerPage($request);
         $today = now()->toDateString();
 
         $tasks = TaskDetail::query()
@@ -39,10 +40,10 @@ class TaskController extends Controller
                 });
             })
             ->orderBy('due_date', $filter === 'upcoming' ? 'asc' : 'desc')
-            ->paginate(25)
+            ->paginate($perPage)
             ->withQueryString();
 
-        return view('admin.tasks.index', compact('tasks', 'filter', 'search'));
+        return view('admin.tasks.index', compact('tasks', 'filter', 'search', 'perPage'));
     }
 
     public function create(): View
@@ -70,7 +71,7 @@ class TaskController extends Controller
 
         $case = CaseDetail::where('file_no', $fileNo)->first();
 
-        if (!$case) {
+        if (! $case) {
             return response()->json([
                 'found' => false,
                 'message' => "No case record found for File No: {$fileNo}.",
@@ -151,7 +152,7 @@ class TaskController extends Controller
 
         return redirect()
             ->route('admin.tasks.index', ['filter' => $targetFilter])
-            ->with('success', 'Task added successfully.' . $smsNote);
+            ->with('success', 'Task added successfully.'.$smsNote);
     }
 
     public function edit(TaskDetail $task): View

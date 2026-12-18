@@ -13,6 +13,7 @@ class MessageController extends Controller
     public function index(Request $request): View
     {
         $search = trim((string) $request->query('q', ''));
+        $perPage = $this->resolvePerPage($request);
 
         $messages = ContactMessage::query()
             ->when($search !== '', function ($query) use ($search) {
@@ -25,10 +26,10 @@ class MessageController extends Controller
                 });
             })
             ->latest('id')
-            ->paginate(25)
+            ->paginate($perPage)
             ->withQueryString();
 
-        return view('admin.messages.index', compact('messages', 'search'));
+        return view('admin.messages.index', compact('messages', 'search', 'perPage'));
     }
 
     public function show(ContactMessage $message): View
@@ -43,6 +44,7 @@ class MessageController extends Controller
     public function destroy(ContactMessage $message): RedirectResponse
     {
         $message->delete();
+
         return redirect()->route('admin.messages.index')->with('success', 'Message deleted.');
     }
 }

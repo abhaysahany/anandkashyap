@@ -22,12 +22,16 @@
 <div class="card">
     <div class="card-body">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-            <h4 class="header-title mb-0">Payment Details</h4>
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <h4 class="header-title mb-0">Payment Details</h4>
+                <x-admin.per-page :per-page="$perPage" />
+            </div>
             <form method="GET" class="d-flex align-items-center gap-2" style="min-width: min(100%, 360px);">
+                <input type="hidden" name="per_page" value="{{ $perPage }}">
                 <input type="text" name="q" value="{{ $search }}" class="form-control" placeholder="Search client name or mobile...">
                 <button class="btn btn-secondary text-nowrap" type="submit">Search</button>
                 @if($search !== '')
-                    <a href="{{ route('admin.payments.pending') }}" class="btn btn-secondary text-nowrap">Reset</a>
+                    <a href="{{ route('admin.payments.pending', (int) $perPage !== 10 ? ['per_page' => $perPage] : []) }}" class="btn btn-secondary text-nowrap">Reset</a>
                 @endif
             </form>
         </div>
@@ -101,9 +105,7 @@
             </table>
         </div>
 
-        <div class="mt-3">
-            {{ $clients->links() }}
-        </div>
+        <x-admin.pagination-footer :paginator="$clients" />
     </div>
 </div>
 

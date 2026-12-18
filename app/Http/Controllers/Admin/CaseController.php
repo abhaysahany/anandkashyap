@@ -18,22 +18,23 @@ class CaseController extends Controller
     public function index(Request $request): View
     {
         $search = trim((string) $request->query('q', ''));
+        $perPage = $this->resolvePerPage($request);
 
         $cases = CaseDetail::query()
             ->when($search !== '', function ($query) use ($search) {
                 $query->where(function ($q) use ($search) {
                     $q->where('case_no', 'like', "%{$search}%")
-                      ->orWhere('title', 'like', "%{$search}%")
-                      ->orWhere('client_name', 'like', "%{$search}%")
-                      ->orWhere('client_mobile', 'like', "%{$search}%")
-                      ->orWhere('file_no', 'like', "%{$search}%");
+                        ->orWhere('title', 'like', "%{$search}%")
+                        ->orWhere('client_name', 'like', "%{$search}%")
+                        ->orWhere('client_mobile', 'like', "%{$search}%")
+                        ->orWhere('file_no', 'like', "%{$search}%");
                 });
             })
             ->latest('id')
-            ->paginate(25)
+            ->paginate($perPage)
             ->withQueryString();
 
-        return view('admin.cases.index', compact('cases', 'search'));
+        return view('admin.cases.index', compact('cases', 'search', 'perPage'));
     }
 
     public function create(): View
@@ -87,10 +88,12 @@ class CaseController extends Controller
         return redirect()->route('admin.cases.index')->with('success', 'Case added successfully.');
     }
 
-    public function show(CaseDetail $case): View
+    public function show(Request $request, CaseDetail $case): View
     {
-        $tasks = $case->tasks()->latest('due_date')->get();
-        return view('admin.cases.show', compact('case', 'tasks'));
+        $perPage = $this->resolvePerPage($request);
+        $tasks = $case->tasks()->latest('due_date')->paginate($perPage)->withQueryString();
+
+        return view('admin.cases.show', compact('case', 'tasks', 'perPage'));
     }
 
     public function edit(CaseDetail $case): View
@@ -147,6 +150,7 @@ class CaseController extends Controller
     public function destroy(CaseDetail $case): RedirectResponse
     {
         $case->delete();
+
         return back()->with('success', 'Case deleted successfully.');
     }
 }

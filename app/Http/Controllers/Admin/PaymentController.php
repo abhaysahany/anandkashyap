@@ -31,6 +31,7 @@ class PaymentController extends Controller
     public function createFee(): View
     {
         $clients = ClientDetail::orderBy('name')->get(['id', 'name', 'mobile']);
+
         return view('admin.payments.create-fee', compact('clients'));
     }
 
@@ -106,6 +107,7 @@ class PaymentController extends Controller
     public function pending(Request $request, PaymentCalculatorService $calculator): View
     {
         $search = trim((string) $request->query('q', ''));
+        $perPage = $this->resolvePerPage($request);
 
         $clients = ClientDetail::query()
             ->when($search !== '', function ($query) use ($search) {
@@ -115,7 +117,7 @@ class PaymentController extends Controller
                 });
             })
             ->orderBy('id')
-            ->paginate(25)
+            ->paginate($perPage)
             ->withQueryString();
 
         $mobiles = $clients->pluck('mobile')->filter()->values();
@@ -156,21 +158,24 @@ class PaymentController extends Controller
             return $client;
         });
 
-        return view('admin.payments.pending', compact('clients', 'search'));
+        return view('admin.payments.pending', compact('clients', 'search', 'perPage'));
     }
 
-    public function received(): View
+    public function received(Request $request): View
     {
+        $perPage = $this->resolvePerPage($request);
         $payments = PaymentDetail::where('entry_type', 'Payment')
             ->latest('id')
-            ->paginate(25);
+            ->paginate($perPage)
+            ->withQueryString();
 
-        return view('admin.payments.received', compact('payments'));
+        return view('admin.payments.received', compact('payments', 'perPage'));
     }
 
     public function destroy(PaymentDetail $payment): RedirectResponse
     {
         $payment->delete();
+
         return back()->with('success', 'Payment record deleted.');
     }
 }

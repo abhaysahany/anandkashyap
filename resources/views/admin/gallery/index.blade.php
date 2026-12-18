@@ -24,7 +24,10 @@
                     </div>
                     <div class="mb-3">
                         <label class="form-label" for="gallery-image">Image (JPG/PNG/WEBP, max 2MB) *</label>
-                        <input type="file" id="gallery-image" name="image" class="form-control" accept="image/*" required>
+                        <input type="file" id="gallery-image" name="image" class="form-control @error('image') is-invalid @enderror" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required>
+                        <div id="gallery-image-error" class="text-danger small mt-1 {{ $errors->has('image') ? '' : 'd-none' }}">
+                            @error('image'){{ $message }}@enderror
+                        </div>
                     </div>
                     <button class="btn btn-primary" type="submit">
                         <i class="uil-upload me-1"></i> Upload Image
@@ -37,7 +40,10 @@
     <div class="col-lg-8">
         <div class="card">
             <div class="card-body">
-                <h4 class="header-title mb-3">Gallery Images</h4>
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                    <h4 class="header-title mb-0">Gallery Images</h4>
+                    <x-admin.per-page :per-page="$perPage" />
+                </div>
                 <div class="table-responsive">
                     <table class="table table-bordered table-sm align-middle">
                         <thead>
@@ -82,11 +88,54 @@
                     </table>
                 </div>
 
-                <div class="mt-3">
-                    {{ $images->links() }}
-                </div>
+                <x-admin.pagination-footer :paginator="$images" />
             </div>
         </div>
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+(function () {
+    const input = document.getElementById('gallery-image');
+    const errorBox = document.getElementById('gallery-image-error');
+    if (!input || !errorBox) {
+        return;
+    }
+
+    const allowedExtensions = ['jpg', 'jpeg', 'png', 'webp'];
+    const allowedMimeTypes = ['image/jpeg', 'image/png', 'image/webp'];
+
+    input.addEventListener('change', function () {
+        errorBox.textContent = '';
+        errorBox.classList.add('d-none');
+        input.classList.remove('is-invalid');
+
+        const file = this.files && this.files[0];
+        if (!file) {
+            return;
+        }
+
+        const ext = (file.name.split('.').pop() || '').toLowerCase();
+        const validExt = allowedExtensions.includes(ext);
+        const validMime = !file.type || allowedMimeTypes.includes(file.type.toLowerCase());
+
+        if (!validExt || !validMime) {
+            this.value = '';
+            input.classList.add('is-invalid');
+            errorBox.textContent = 'Only JPG, JPEG, PNG, and WebP images are allowed.';
+            errorBox.classList.remove('d-none');
+            return;
+        }
+
+        if (file.size > 2 * 1024 * 1024) {
+            this.value = '';
+            input.classList.add('is-invalid');
+            errorBox.textContent = 'Image size must not exceed 2MB.';
+            errorBox.classList.remove('d-none');
+        }
+    });
+})();
+</script>
+@endpush

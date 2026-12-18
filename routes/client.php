@@ -12,6 +12,10 @@ Route::prefix('client')->name('client.')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])
         ->middleware('throttle:login')
         ->name('login.submit');
+    Route::get('/forgot-password', [AuthController::class, 'showForgotPasswordForm'])->name('password.request');
+    Route::post('/forgot-password', [AuthController::class, 'sendNewPassword'])
+        ->middleware('throttle:5,1')
+        ->name('password.reset');
 
     Route::middleware(['auth:client', 'client.active'])->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

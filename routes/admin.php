@@ -17,6 +17,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])
         ->middleware('throttle:login')
         ->name('login.submit');
+    Route::get('/forgot-password', [AuthController::class, 'showForgotPasswordForm'])->name('password.request');
+    Route::post('/forgot-password', [AuthController::class, 'sendNewPassword'])
+        ->middleware('throttle:5,1')
+        ->name('password.reset');
 
     Route::middleware(['auth:admin', 'admin.active'])->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
@@ -47,6 +51,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Clients & Cases
         Route::get('/clients/check-mobile', [ClientController::class, 'checkMobile'])->name('clients.check-mobile');
+        Route::post('/clients/{client}/login-as', [ClientController::class, 'loginAs'])->name('clients.login-as');
         Route::resource('clients', ClientController::class)->except(['show']);
         Route::resource('cases', CaseController::class);
 

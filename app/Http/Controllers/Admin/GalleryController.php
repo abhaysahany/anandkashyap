@@ -10,17 +10,24 @@ use Illuminate\View\View;
 
 class GalleryController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $images = Gallery::latest('id')->paginate(10)->withQueryString();
-        return view('admin.gallery.index', compact('images'));
+        $perPage = $this->resolvePerPage($request);
+        $images = Gallery::latest('id')->paginate($perPage)->withQueryString();
+
+        return view('admin.gallery.index', compact('images', 'perPage'));
     }
 
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
             'title' => ['required', 'string', 'max:255'],
-            'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image' => ['required', 'image', 'mimetypes:image/jpeg,image/png,image/webp', 'extensions:jpg,jpeg,png,webp', 'max:2048'],
+        ], [
+            'image.image' => 'Only JPG, JPEG, PNG, and WebP images are allowed.',
+            'image.mimetypes' => 'Only JPG, JPEG, PNG, and WebP images are allowed.',
+            'image.extensions' => 'Only JPG, JPEG, PNG, and WebP images are allowed.',
+            'image.max' => 'Image size must not exceed 2MB.',
         ]);
 
         $file = $request->file('image');
@@ -48,6 +55,7 @@ class GalleryController extends Controller
     public function destroy(Gallery $gallery): RedirectResponse
     {
         $gallery->delete();
+
         return back()->with('success', 'Gallery image deleted.');
     }
 }

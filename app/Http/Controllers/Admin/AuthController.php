@@ -5,11 +5,13 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\UserDetail;
 use App\Services\LegacyPasswordService;
+use App\Services\PasswordResetService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use Throwable;
 
 class AuthController extends Controller
 {
@@ -47,15 +49,19 @@ class AuthController extends Controller
                 ->withErrors(['captcha' => 'Invalid security code. Please enter the characters shown.']);
         }
 
-        $admin = UserDetail::where('user_name', $credentials['username'])->first();
+        $identifier = trim($credentials['username']);
+        $admin = UserDetail::where(function ($query) use ($identifier) {
+            $query->where('user_name', $identifier)
+                ->orWhere('email', $identifier);
+        })->first();
 
-        if (!$admin || !$passwords->verifyAndUpgrade($admin, $credentials['password'])) {
+        if (! $admin || ! $passwords->verifyAndUpgrade($admin, $credentials['password'])) {
             return back()
                 ->withInput($request->only('username', 'remember'))
                 ->withErrors(['username' => 'Username and Password do not match. Please try again.']);
         }
 
-        if (!$admin->isActive()) {
+        if (! $admin->isActive()) {
             return back()
                 ->withInput($request->only('username'))
                 ->withErrors(['username' => 'Your account has been deactivated. Please contact Superadmin.']);
@@ -65,6 +71,50 @@ class AuthController extends Controller
         $request->session()->regenerate();
 
         return redirect()->intended(route('admin.dashboard'));
+    }
+
+    public function showForgotPasswordForm(): View|RedirectResponse
+    {
+        if (Auth::guard('admin')->check()) {
+            return redirect()->route('admin.dashboard');
+        }
+
+        return view('admin.auth.forgot-password');
+    }
+
+    public function sendNewPassword(Request $request, PasswordResetService $resets): RedirectResponse
+    {
+        $data = $request->validate([
+            'email' => ['required', 'email', 'max:100'],
+        ]);
+
+        $admin = UserDetail::where('email', trim($data['email']))->first();
+
+        if (! $admin) {
+            return back()
+                ->withInput()
+                ->withErrors(['email' => 'No admin account found with this email address.']);
+        }
+
+        if (! $admin->isActive()) {
+            return back()
+                ->withInput()
+                ->withErrors(['email' => 'Your account has been deactivated. Please contact Superadmin.']);
+        }
+
+        try {
+            $resets->resetAndSendPassword($admin, $admin->email, 'admin');
+        } catch (Throwable $e) {
+            report($e);
+
+            return back()
+                ->withInput()
+                ->withErrors(['email' => 'Unable to send reset email right now. Please try again later.']);
+        }
+
+        return redirect()
+            ->route('admin.login')
+            ->with('success', 'A new password has been sent to your registered email address.');
     }
 
     public function logout(Request $request): RedirectResponse
@@ -117,10 +167,10 @@ class AuthController extends Controller
         }
 
         return '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="48" viewBox="0 0 180 48" role="img" aria-label="Security Captcha">'
-            . '<rect width="180" height="48" rx="4" fill="#101827"/>'
-            . '<rect x="1" y="1" width="178" height="46" rx="3" fill="none" stroke="rgba(197,161,108,0.4)"/>'
-            . $noiseLines
-            . $letters
-            . '</svg>';
+            .'<rect width="180" height="48" rx="4" fill="#101827"/>'
+            .'<rect x="1" y="1" width="178" height="46" rx="3" fill="none" stroke="rgba(197,161,108,0.4)"/>'
+            .$noiseLines
+            .$letters
+            .'</svg>';
     }
 }

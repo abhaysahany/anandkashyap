@@ -25,14 +25,18 @@ class ProfileController extends Controller
 
         $client = auth('client')->user();
 
-        if (!$passwords->verifyAndUpgrade($client, $request->input('current_password'))) {
-            return back()->withErrors(['current_password' => 'Current password is incorrect.']);
+        if (! $passwords->verifyAndUpgrade($client, $request->input('current_password'))) {
+            return redirect()
+                ->route('client.password.edit')
+                ->withErrors(['current_password' => 'Current password is incorrect.']);
         }
 
         $client->forceFill([
             'password' => Hash::make($request->input('new_password')),
         ])->save();
 
-        return back()->with('success', 'Password changed successfully.');
+        return redirect()
+            ->route('client.password.edit')
+            ->with('success', 'Password changed successfully.');
     }
 }

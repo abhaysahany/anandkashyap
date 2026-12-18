@@ -14,30 +14,36 @@ use Illuminate\View\View;
 
 class MasterDataController extends Controller
 {
-    public function caseTypes(): View
+    public function caseTypes(Request $request): View
     {
-        $items = CaseType::orderBy('case_type')->get();
-        return view('admin.masters.case-types', compact('items'));
+        $perPage = $this->resolvePerPage($request);
+        $items = CaseType::orderBy('case_type')->paginate($perPage)->withQueryString();
+
+        return view('admin.masters.case-types', compact('items', 'perPage'));
     }
 
     public function storeCaseType(Request $request): RedirectResponse
     {
         $data = $request->validate(['case_type' => ['required', 'string', 'max:100', 'unique:case_type,case_type']]);
         CaseType::create($data);
+
         return back()->with('success', 'Case type added.');
     }
 
     public function destroyCaseType(CaseType $caseType): RedirectResponse
     {
         $caseType->delete();
+
         return back()->with('success', 'Case type deleted.');
     }
 
-    public function caseStages(): View
+    public function caseStages(Request $request): View
     {
+        $perPage = $this->resolvePerPage($request);
         $caseTypes = CaseType::orderBy('case_type')->get();
-        $items = CaseStage::orderBy('case_type')->orderBy('case_stage')->get();
-        return view('admin.masters.case-stages', compact('items', 'caseTypes'));
+        $items = CaseStage::orderBy('case_type')->orderBy('case_stage')->paginate($perPage)->withQueryString();
+
+        return view('admin.masters.case-stages', compact('items', 'caseTypes', 'perPage'));
     }
 
     public function storeCaseStage(Request $request): RedirectResponse
@@ -47,19 +53,23 @@ class MasterDataController extends Controller
             'case_stage' => ['required', 'string', 'max:255'],
         ]);
         CaseStage::firstOrCreate($data);
+
         return back()->with('success', 'Case stage added.');
     }
 
     public function destroyCaseStage(CaseStage $caseStage): RedirectResponse
     {
         $caseStage->delete();
+
         return back()->with('success', 'Case stage deleted.');
     }
 
-    public function courts(): View
+    public function courts(Request $request): View
     {
-        $items = CourtName::orderBy('court_name')->get();
-        return view('admin.masters.courts', compact('items'));
+        $perPage = $this->resolvePerPage($request);
+        $items = CourtName::orderBy('court_name')->paginate($perPage)->withQueryString();
+
+        return view('admin.masters.courts', compact('items', 'perPage'));
     }
 
     public function storeCourt(Request $request): RedirectResponse
@@ -69,38 +79,46 @@ class MasterDataController extends Controller
             'initial' => ['required', 'string', 'max:10'],
         ]);
         CourtName::create($data);
+
         return back()->with('success', 'Court added.');
     }
 
     public function destroyCourt(CourtName $court): RedirectResponse
     {
         $court->delete();
+
         return back()->with('success', 'Court deleted.');
     }
 
-    public function taskTypes(): View
+    public function taskTypes(Request $request): View
     {
-        $items = TaskType::orderBy('task_type')->get();
-        return view('admin.masters.task-types', compact('items'));
+        $perPage = $this->resolvePerPage($request);
+        $items = TaskType::orderBy('task_type')->paginate($perPage)->withQueryString();
+
+        return view('admin.masters.task-types', compact('items', 'perPage'));
     }
 
     public function storeTaskType(Request $request): RedirectResponse
     {
         $data = $request->validate(['task_type' => ['required', 'string', 'max:100', 'unique:task_type,task_type']]);
         TaskType::create($data);
+
         return back()->with('success', 'Task type added.');
     }
 
     public function destroyTaskType(TaskType $taskType): RedirectResponse
     {
         $taskType->delete();
+
         return back()->with('success', 'Task type deleted.');
     }
 
-    public function policeStations(): View
+    public function policeStations(Request $request): View
     {
-        $items = PoliceStation::orderBy('station_name')->get();
-        return view('admin.masters.police-stations', compact('items'));
+        $perPage = $this->resolvePerPage($request);
+        $items = PoliceStation::orderBy('station_name')->paginate($perPage)->withQueryString();
+
+        return view('admin.masters.police-stations', compact('items', 'perPage'));
     }
 
     public function storePoliceStation(Request $request): RedirectResponse
@@ -110,12 +128,14 @@ class MasterDataController extends Controller
             'city' => ['required', 'string', 'max:100'],
         ]);
         PoliceStation::create($data);
+
         return back()->with('success', 'Police station added.');
     }
 
     public function destroyPoliceStation(PoliceStation $policeStation): RedirectResponse
     {
         $policeStation->delete();
+
         return back()->with('success', 'Police station deleted.');
     }
 }

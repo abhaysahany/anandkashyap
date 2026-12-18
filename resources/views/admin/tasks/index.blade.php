@@ -34,6 +34,7 @@
             <h4 class="header-title mb-3">Task Search</h4>
             <form method="GET" class="row g-2 align-items-end">
                 <input type="hidden" name="filter" value="all">
+                <input type="hidden" name="per_page" value="{{ $perPage }}">
                 <div class="col-md-6">
                     <label class="form-label" for="task-search-q">Case No / Title / Task Details / Court</label>
                     <input type="text" id="task-search-q" name="q" value="{{ $search }}" class="form-control" placeholder="Enter Case No, Title, Mobile, Court or Keyword">
@@ -43,7 +44,7 @@
                         <i class="uil-search me-1"></i> Search
                     </button>
                     @if($search !== '')
-                        <a href="{{ route('admin.tasks.index', ['filter' => 'all']) }}" class="btn btn-secondary">Reset</a>
+                        <a href="{{ route('admin.tasks.index', ['filter' => 'all'] + ((int) $perPage !== 10 ? ['per_page' => $perPage] : [])) }}" class="btn btn-secondary">Reset</a>
                     @endif
                 </div>
             </form>
@@ -54,14 +55,18 @@
 <div class="card">
     <div class="card-body">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-            <h4 class="header-title mb-0">{{ $filter === 'all' ? 'Task Search Results' : $heading }}</h4>
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <h4 class="header-title mb-0">{{ $filter === 'all' ? 'Task Search Results' : $heading }}</h4>
+                <x-admin.per-page :per-page="$perPage" />
+            </div>
             @if($filter !== 'all')
                 <form method="GET" class="d-flex align-items-center gap-2" style="min-width: min(100%, 380px);">
                     <input type="hidden" name="filter" value="{{ $filter }}">
+                    <input type="hidden" name="per_page" value="{{ $perPage }}">
                     <input type="text" name="q" value="{{ $search }}" class="form-control" placeholder="Search case no, title, mobile...">
                     <button class="btn btn-secondary text-nowrap" type="submit">Search</button>
                     @if($search !== '')
-                        <a href="{{ route('admin.tasks.index', ['filter' => $filter]) }}" class="btn btn-secondary text-nowrap">Reset</a>
+                        <a href="{{ route('admin.tasks.index', ['filter' => $filter] + ((int) $perPage !== 10 ? ['per_page' => $perPage] : [])) }}" class="btn btn-secondary text-nowrap">Reset</a>
                     @endif
                 </form>
             @endif
@@ -178,9 +183,7 @@
             @endif
         </div>
 
-        <div class="mt-3">
-            {{ $tasks->links() }}
-        </div>
+        <x-admin.pagination-footer :paginator="$tasks" />
     </div>
 </div>
 @endsection

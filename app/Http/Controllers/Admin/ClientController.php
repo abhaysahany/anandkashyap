@@ -7,8 +7,9 @@ use App\Models\ClientDetail;
 use App\Services\SmsService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -18,20 +19,21 @@ class ClientController extends Controller
     public function index(Request $request): View
     {
         $search = trim((string) $request->query('q', ''));
+        $perPage = $this->resolvePerPage($request);
 
         $clients = ClientDetail::query()
             ->when($search !== '', function ($query) use ($search) {
                 $query->where(function ($q) use ($search) {
                     $q->where('name', 'like', "%{$search}%")
-                      ->orWhere('mobile', 'like', "%{$search}%")
-                      ->orWhere('email', 'like', "%{$search}%");
+                        ->orWhere('mobile', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%");
                 });
             })
             ->latest('id')
-            ->paginate(25)
+            ->paginate($perPage)
             ->withQueryString();
 
-        return view('admin.clients.index', compact('clients', 'search'));
+        return view('admin.clients.index', compact('clients', 'search', 'perPage'));
     }
 
     public function create(): View
@@ -60,7 +62,7 @@ class ClientController extends Controller
         $baseName = trim($data['name']);
 
         ClientDetail::create([
-            'name' => $data['name_prefix'] . ' ' . $baseName,
+            'name' => $data['name_prefix'].' '.$baseName,
             'email' => $data['email'] ?? '',
             'mobile' => $data['mobile'],
             'relation' => $data['relation'],
@@ -73,8 +75,8 @@ class ClientController extends Controller
 
         $smsSent = $sms->sendClientCredentials($data['mobile'], $baseName, $plainPassword);
 
-        $message = 'Client has been added successfully! Login password: ' . $plainPassword
-            . ($smsSent ? ' (sent by SMS).' : ' (SMS could not be sent, please share manually).');
+        $message = 'Client has been added successfully! Login password: '.$plainPassword
+            .($smsSent ? ' (sent by SMS).' : ' (SMS could not be sent, please share manually).');
 
         return redirect()->route('admin.clients.create')->with('success', $message);
     }
@@ -92,7 +94,7 @@ class ClientController extends Controller
 
     private function storeClientImage(UploadedFile $file): string
     {
-        $filename = now()->format('YmdHis') . '_' . bin2hex(random_bytes(4)) . '.' . strtolower($file->getClientOriginalExtension());
+        $filename = now()->format('YmdHis').'_'.bin2hex(random_bytes(4)).'.'.strtolower($file->getClientOriginalExtension());
         $file->move(public_path('assets/client_images'), $filename);
 
         return $filename;
@@ -126,7 +128,7 @@ class ClientController extends Controller
             'status' => $data['status'],
         ];
 
-        if (!empty($data['password'])) {
+        if (! empty($data['password'])) {
             $payload['password'] = Hash::make($data['password']);
         }
 
@@ -138,6 +140,22 @@ class ClientController extends Controller
     public function destroy(ClientDetail $client): RedirectResponse
     {
         $client->delete();
+
         return back()->with('success', 'Client deleted successfully.');
+    }
+
+    /**
+     * Log in to the client portal as the selected client while preserving the admin session.
+     */
+    public function loginAs(Request $request, ClientDetail $client): RedirectResponse
+    {
+        if (! $client->isActive()) {
+            return back()->with('error', 'This client account is blocked. Activate it first to view the client portal.');
+        }
+
+        Auth::guard('client')->login($client);
+        $request->session()->regenerate();
+
+        return redirect()->route('client.dashboard');
     }
 }
