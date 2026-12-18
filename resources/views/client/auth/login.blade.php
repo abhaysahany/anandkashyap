@@ -123,6 +123,9 @@
                 <h2 style="font-size: 1.8rem; margin-bottom: 8px;">Welcome Back</h2>
                 <p style="font-size: 0.92rem; margin-bottom: 24px;">Enter your Mobile and Password to access the Client Panel.</p>
 
+                @if(session('success'))
+                    <div class="aka-alert-success">{{ session('success') }}</div>
+                @endif
                 @if($errors->any())
                     <div class="aka-alert-error">{{ $errors->first() }}</div>
                 @endif
@@ -149,7 +152,7 @@
                             <input type="checkbox" id="checkbox-signin" name="remember">
                             <span>Remember me</span>
                         </label>
-                        <a href="{{ route('public.contact') }}" style="color: var(--aka-gold-dark); font-weight: 600;">Need Help?</a>
+                        <a href="{{ route('client.password.request') }}" style="color: var(--aka-gold-dark); font-weight: 600;">Forgot Password?</a>
                     </div>
 
                     <button class="aka-btn aka-btn--navy" type="submit" style="width: 100%;">
@@ -158,6 +161,9 @@
                 </form>
 
                 <div style="margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--aka-border); text-align: center; font-size: 0.82rem; color: var(--aka-muted);">
+                    <div style="margin-bottom: 6px;">
+                        <a href="{{ route('public.contact') }}" style="color: var(--aka-gold-dark); font-weight: 600;">Need Help? Contact Chambers</a>
+                    </div>
                     &copy; {{ date('Y') }} Anand Kashyap &amp; Associates
                 </div>
             </div>

@@ -10,22 +10,29 @@
 </div></div>
 
 <div class="card"><div class="card-body">
-    <h5>Case Tasks &amp; Dates</h5>
-    <table class="table table-bordered table-sm">
-        <thead><tr><th>Due Date</th><th>Type</th><th>Details</th><th>Comments</th><th>Status</th></tr></thead>
-        <tbody>
-            @forelse($tasks as $task)
-                <tr>
-                    <td>{{ optional($task->due_date)->format('d-M-Y') }}</td>
-                    <td>{{ $task->task_type }}</td>
-                    <td>{{ $task->task_details }}</td>
-                    <td>{{ $task->task_comments }}</td>
-                    <td>{{ $task->status }}</td>
-                </tr>
-            @empty
-                <tr><td colspan="5" class="text-center text-muted">No tasks found for this case.</td></tr>
-            @endforelse
-        </tbody>
-    </table>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h5 class="header-title mb-0">Case Tasks &amp; Dates</h5>
+        <x-admin.per-page :per-page="$perPage" />
+    </div>
+    <div class="table-responsive">
+        <table class="table table-bordered table-sm align-middle">
+            <thead><tr><th>S.No</th><th>Due Date</th><th>Type</th><th>Details</th><th>Comments</th><th>Status</th></tr></thead>
+            <tbody>
+                @forelse($tasks as $task)
+                    <tr>
+                        <td>{{ $tasks->firstItem() + $loop->index }}</td>
+                        <td class="text-nowrap">{{ optional($task->due_date)->format('d-M-Y') }}</td>
+                        <td>{{ $task->task_type }}</td>
+                        <td>{{ $task->task_details }}</td>
+                        <td>{{ $task->task_comments }}</td>
+                        <td>{{ $task->status }}</td>
+                    </tr>
+                @empty
+                    <tr><td colspan="6" class="text-center text-muted py-4">No tasks found for this case.</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+    <x-admin.pagination-footer :paginator="$tasks" />
 </div></div>
 @endsection

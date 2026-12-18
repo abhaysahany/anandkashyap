@@ -22,7 +22,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
-    <link href="{{ asset('admin-assets/css/aka-admin.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('admin-assets/css/aka-admin.css') }}?v={{ filemtime(public_path('admin-assets/css/aka-admin.css')) }}" rel="stylesheet" type="text/css" />
     @stack('styles')
 </head>
 <body class="loading" data-layout-config='{"leftSideBarTheme":"dark","layoutBoxed":false,"leftSidebarCondensed":false,"leftSidebarScrollable":false,"darkMode":false,"showRightSidebarOnStart":false}'>

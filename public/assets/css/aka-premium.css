@@ -1909,6 +1909,16 @@ ul {
     font-size: 0.9rem;
 }
 
+.aka-alert-success {
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    color: #065F46;
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 22px;
+    font-size: 0.9rem;
+}
+
 @media (max-width: 991px) {
     .aka-contact-grid {
         grid-template-columns: 1fr;

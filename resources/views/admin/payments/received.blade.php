@@ -21,7 +21,10 @@
 
 <div class="card">
     <div class="card-body">
-        <h4 class="header-title mb-3">Received Payment Details</h4>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <h4 class="header-title mb-0">Received Payment Details</h4>
+            <x-admin.per-page :per-page="$perPage" />
+        </div>
         <div class="table-responsive">
             <table class="table table-bordered table-sm align-middle">
                 <thead>
@@ -62,9 +65,7 @@
             </table>
         </div>
 
-        <div class="mt-3">
-            {{ $payments->links() }}
-        </div>
+        <x-admin.pagination-footer :paginator="$payments" />
     </div>
 </div>
 @endsection

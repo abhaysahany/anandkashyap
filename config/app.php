@@ -54,6 +54,8 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    'website_url' => env('FIRM_WEBSITE_URL', 'https://anandkashyapassociates.com/'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

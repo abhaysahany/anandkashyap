@@ -18,23 +18,32 @@
     </div>
     <div class="col-lg-8">
         <div class="card"><div class="card-body">
-            <table class="table table-bordered table-sm">
-                <thead><tr><th>#</th><th>Case Type</th><th>Action</th></tr></thead>
-                <tbody>
-                    @foreach($items as $item)
-                        <tr>
-                            <td>{{ $loop->iteration }}</td>
-                            <td>{{ $item->case_type }}</td>
-                            <td>
-                                <form method="POST" action="{{ route('admin.masters.case-types.destroy', $item) }}" onsubmit="return confirm('Delete?')">
-                                    @csrf @method('DELETE')
-                                    <button class="btn btn-sm btn-danger" type="submit">Delete</button>
-                                </form>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <h5 class="header-title mb-0">Case Types List</h5>
+                <x-admin.per-page :per-page="$perPage" />
+            </div>
+            <div class="table-responsive">
+                <table class="table table-bordered table-sm align-middle">
+                    <thead><tr><th>#</th><th>Case Type</th><th>Action</th></tr></thead>
+                    <tbody>
+                        @forelse($items as $item)
+                            <tr>
+                                <td>{{ $items->firstItem() + $loop->index }}</td>
+                                <td>{{ $item->case_type }}</td>
+                                <td>
+                                    <form method="POST" action="{{ route('admin.masters.case-types.destroy', $item) }}" onsubmit="return confirm('Delete?')">
+                                        @csrf @method('DELETE')
+                                        <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="3" class="text-center text-muted py-4">No case types found.</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+            <x-admin.pagination-footer :paginator="$items" />
         </div></div>
     </div>
 </div>

@@ -159,6 +159,9 @@
                 <h2 style="font-size: 1.8rem; margin-bottom: 8px;">Chambers Portal</h2>
                 <p style="font-size: 0.92rem; margin-bottom: 22px;">Enter your credentials and security captcha to continue.</p>
 
+                @if(session('success'))
+                    <div class="aka-alert-success">{{ session('success') }}</div>
+                @endif
                 @if($errors->any())
                     <div class="aka-alert-error">{{ $errors->first() }}</div>
                 @endif
@@ -166,8 +169,8 @@
                 <form action="{{ route('admin.login.submit') }}" method="POST" autocomplete="off">
                     @csrf
                     <div class="aka-field" style="margin-bottom: 16px;">
-                        <label for="username">Username</label>
-                        <input class="aka-input" type="text" id="username" name="username" placeholder="Enter your username" value="{{ old('username') }}" required autofocus>
+                        <label for="username">Username or Email</label>
+                        <input class="aka-input" type="text" id="username" name="username" placeholder="Enter username or email" value="{{ old('username') }}" required autofocus>
                     </div>
 
                     <div class="aka-field" style="margin-bottom: 16px;">
@@ -199,6 +202,7 @@
                             <input type="checkbox" id="checkbox-signin" name="remember">
                             <span>Remember me</span>
                         </label>
+                        <a href="{{ route('admin.password.request') }}" style="color: var(--aka-gold-dark); font-weight: 600;">Forgot Password?</a>
                     </div>
 
                     <button class="aka-btn aka-btn--navy" type="submit" style="width: 100%;">

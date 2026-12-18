@@ -11,16 +11,17 @@ use Illuminate\View\View;
 
 class PaymentController extends Controller
 {
-    public function summary(PaymentCalculatorService $calculator): View
+    public function summary(Request $request, PaymentCalculatorService $calculator): View
     {
         $client = auth('client')->user();
-        $entries = $client->payments()->latest('date')->latest('id')->get();
+        $perPage = $this->resolvePerPage($request);
+        $entries = $client->payments()->latest('date')->latest('id')->paginate($perPage)->withQueryString();
 
         $totalFee = $calculator->totalFee($client->mobile);
         $totalReceived = $calculator->totalReceived($client->mobile);
         $duePayment = $totalFee - $totalReceived;
 
-        return view('client.payments.summary', compact('entries', 'totalFee', 'totalReceived', 'duePayment'));
+        return view('client.payments.summary', compact('entries', 'totalFee', 'totalReceived', 'duePayment', 'perPage'));
     }
 
     public function makePayment(PaymentCalculatorService $calculator): View

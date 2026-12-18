@@ -19,12 +19,16 @@
 <div class="card">
     <div class="card-body">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-            <h4 class="header-title mb-0">Cases Table</h4>
+            <div class="d-flex flex-wrap align-items-center gap-3">
+                <h4 class="header-title mb-0">Cases Table</h4>
+                <x-admin.per-page :per-page="$perPage" />
+            </div>
             <form method="GET" class="d-flex align-items-center gap-2" style="min-width: min(100%, 380px);">
+                <input type="hidden" name="per_page" value="{{ $perPage }}">
                 <input type="text" name="q" value="{{ $search }}" class="form-control" placeholder="Search case no, title, client, file no...">
                 <button class="btn btn-secondary text-nowrap" type="submit">Search</button>
                 @if($search !== '')
-                    <a href="{{ route('admin.cases.index') }}" class="btn btn-secondary text-nowrap">Reset</a>
+                    <a href="{{ route('admin.cases.index', (int) $perPage !== 10 ? ['per_page' => $perPage] : []) }}" class="btn btn-secondary text-nowrap">Reset</a>
                 @endif
             </form>
         </div>
@@ -73,9 +77,7 @@
             </table>
         </div>
 
-        <div class="mt-3">
-            {{ $cases->links() }}
-        </div>
+        <x-admin.pagination-footer :paginator="$cases" />
     </div>
 </div>
 @endsection
